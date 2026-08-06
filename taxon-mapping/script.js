@@ -37,6 +37,8 @@
     for (const match of results) {
         if (match.dataSourceId === 2) {
             match.outlink = `https://species.wikimedia.org/wiki/${match.matchedCanonicalSimple}`
+        } else if (match.dataSourceId === 11) {
+            match.outlink = match.outlink.replace('https://gbif.org', 'https://old.gbif.org')
         }
 
         const $container = document.createElement('div')
@@ -137,7 +139,6 @@
             const match = getMatch(13, data)
             mappings.col = match.recordId.split('|')[0]
             mappings.accepted_col = match.currentRecordId
-            // TODO children
             mappings.ancestors_col = getClassification(match)
 
             if (!mappings.rank) { mappings.rank = match.classificationRanks.split('|').pop() }
@@ -145,8 +146,10 @@
 
         if (hasMapping(11, data)) {
             const match = getMatch(11, data)
-            mappings.gbif = match.currentRecordId || match.recordId
-            // TODO children
+            mappings.gbif = match.recordId
+            if (match.currentRecordId !== match.recordId) {
+                mappings.children_gbif = match.currentRecordId
+            }
             mappings.ancestors_gbif = getClassification(match)
 
             if (!mappings.rank) { mappings.rank = match.classificationRanks.split('|').pop() }
@@ -158,7 +161,9 @@
             const name = getMatch(2, data).matchedCanonicalSimple.replace(/ /g, '_')
             const query = `SELECT*WHERE{<https://species.wikimedia.org/wiki/${encodeURIComponent(name)}>schema:about?id}`
             const response = await fetchJsonCached(`https://query.wikidata.org/sparql?query=${encodeURIComponent(query)}&format=json`)
-            mappings.qid = response.results.bindings[0].id.value.split('/').pop()
+            if (response.results.bindings.length) {
+                mappings.qid = response.results.bindings[0].id.value.split('/').pop()
+            }
         }
 
         if (mappings.accepted_col === mappings.col) {
