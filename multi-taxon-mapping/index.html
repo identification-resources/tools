@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <title>Multi-Taxon Mapping - Library of Identification Resources</title>
+
+        <link rel="stylesheet" href="/assets/css/main.css?v=20260404">
+        <link rel="shortcut icon" href="/assets/img/logo_124.png">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="google-site-verification" content="1ktyNeIn6BksL6wX78qL7hFjpzgx1VzRGnMu0NSl78s" />
+
+        <script data-goatcounter="https://loir.goatcounter.com/count" async src="//gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
+    </head>
+    <body>
+        <header>
+            <img id="logo" src="/assets/img/logo_512.png" alt="Logo: moth with spread, speckled black and red wings">
+            <h1>Library of Identification Resources</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="/catalog">Catalog</a></li>
+                    <li><a href="/catalog/visualizations">Statistics</a></li>
+                    <li><a href="/users/settings">Settings</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Multi-Taxon Mapping Tool</h2>
+
+            <form>
+                <label for="form-ancestor">Ancestor</label>
+                <input id="form-ancestor" name="ancestor"/><br><br>
+
+                <label for="form-name" class="sr-only">Taxon Name</label>
+                <textarea id="form-name" name="name" placeholder="Taxon A&#10;Taxon B&#10;..." rows="12" spellcheck="false" style="width: 100%;"></textarea><br>
+
+                <button type="submit">Map</button>
+            </form>
+
+            <h3>COL Mappings</h3>
+
+            <div>
+                <pre id="output-13"></pre>
+                <button data-for="output-13" type="button">Copy</button>
+            </div>
+
+            <h3>GBIF Mappings</h3>
+
+            <div>
+                <pre id="output-11"></pre>
+                <button data-for="output-11" type="button">Copy</button>
+            </div>
+
+            <h3>Credits</h3>
+            <p>
+                This tool runs on the <a href="https://verifier.globalnames.org/">Global Names Verifier</a> API (Mozzherin, 2026).
+            </p>
+
+            <blockquote>
+                Mozzherin, D. (2026). GNverifier -- a reconciler and resolver of scientific names against more than 100 data sources. (Version 1.3.7) [Computer software]. <a href="https://doi.org/10.5281/zenodo.10070488">https://doi.org/10.5281/zenodo.10070488</a>
+            </blockquote>
+        </main>
+
+        <footer>
+            <nav>
+                <ul>
+                    <li><a href="/#header-contribute">Contributing</a></li>
+                    <li><a href="/#header-data">Data</a></li>
+                    <li><a href="/#header-contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div>
+                <label for="footer-language">Language</label>:
+                <select id="footer-language">
+                    <option value="nl">Dutch</option>
+                    <option value="en" selected>English</option>
+                </select>
+            </div>
+        </footer>
+
+        <script src="/assets/js/shared.js?v=20260404" charset="utf-8"></script>
+        <script src="script.js" charset="utf-8"></script>
+    </body>
+</html>
