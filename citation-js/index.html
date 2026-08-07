@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <title>Citation.js - Library of Identification Resources</title>
+
+        <link rel="stylesheet" href="/assets/css/main.css?v=20260404">
+        <link rel="shortcut icon" href="/assets/img/logo_124.png">
+        <style>
+            td.td-afkappen {
+                max-width: 10em;
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+        </style>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="google-site-verification" content="1ktyNeIn6BksL6wX78qL7hFjpzgx1VzRGnMu0NSl78s" />
+
+        <script data-goatcounter="https://loir.goatcounter.com/count" async src="//gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
+    </head>
+    <body>
+        <header class="small">
+            <img id="logo" src="/assets/img/logo_512.png" alt="Logo: moth with spread, speckled black and red wings">
+            <h1>Library of Identification Resources</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="/catalog">Catalog</a></li>
+                    <li><a href="/catalog/visualizations">Statistics</a></li>
+                    <li><a href="/users/settings">Settings</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <h2>Citation.js Tool</h2>
+
+            <form id="form">
+                <label for="form-source" class="sr-only">Source</label>
+                <textarea id="form-source" name="source" placeholder="DOI, BibTeX..." rows="12" spellcheck="false" style="width: 100%;"></textarea><br>
+
+                <button type="submit">Convert</button>
+            </form>
+
+            <h3>Result</h3>
+
+            <div>
+                <div class="table">
+                    <table style="border-collapse: collapse; border: 1px solid black; font-family: monospace;">
+                        <thead>
+                            <tr>
+                                <th>title</th>
+                                <th>author</th>
+                                <th>url</th>
+                                <th>fulltext_url</th>
+                                <th>archive_url</th>
+                                <th>entry_type</th>
+                                <th>date</th>
+                                <th>publisher</th>
+                                <th>description</th>
+                                <th>series</th>
+                                <th>ISSN</th>
+                                <th>ISBN</th>
+                                <th>DOI</th>
+                                <th>QID</th>
+                                <th>volume</th>
+                                <th>issue</th>
+                                <th>pages</th>
+                                <th>edition</th>
+                                <th>language</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="output">
+                                <td style="min-width: 15em;"></td>
+                                <td></td>
+                                <td class="td-afkappen"></td>
+                                <td class="td-afkappen"></td>
+                                <td class="td-afkappen"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="td-afkappen"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button id="output-copy" type="button">Copy</button>
+            </div>
+
+            <h3>Credits</h3>
+            <p>
+                This tool runs on the <a href="https://verifier.globalnames.org/">Citation.js</a> (Willighagen, 2019)
+                and the various APIs </a>.
+            </p>
+
+            <blockquote>
+                Willighagen LG. 2019. Citation.js: a format-independent, modular bibliography tool for the browser and command line. PeerJ Computer Science 5:e214 <a href="https://doi.org/10.7717/peerj-cs.214">https://doi.org/10.7717/peerj-cs.214</a>
+            </blockquote>
+        </main>
+
+        <footer>
+            <nav>
+                <ul>
+                    <li><a href="/#header-contribute">Contributing</a></li>
+                    <li><a href="/#header-data">Data</a></li>
+                    <li><a href="/#header-contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div>
+                <label for="footer-language">Language</label>:
+                <select id="footer-language">
+                    <option value="nl">Dutch</option>
+                    <option value="en" selected>English</option>
+                </select>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/citation-js@0.7.22/build/citation.min.js" integrity="sha256-qTYErsi5cj8ryIe7cDFRRPajkkZOhfA5790k3kXZGZA=" crossorigin="anonymous"></script>
+        <script src="/assets/js/shared.js?v=20260404" charset="utf-8"></script>
+        <script src="script.js" charset="utf-8"></script>
+    </body>
+</html>
