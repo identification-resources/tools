@@ -60,7 +60,7 @@
                     continue
                 }
 
-                children.push(match.recordId.split('|')[0])
+                children.push(match.currentRecordId)
                 classifications.push(match.classificationIds.split('|'))
 
                 break
