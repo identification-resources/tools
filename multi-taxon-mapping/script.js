@@ -7,7 +7,7 @@
         event.preventDefault()
 
         const text = event.clipboardData.getData('text')
-        const normalized = text.replace(/\s*[^\w\s]+\s*/g, '\n').trim() + '\n'
+        const normalized = text.replace(/\s*[-–—]\s*/g, '\n').trim() + '\n'
 
         const { value, selectionStart, selectionEnd } = event.target
         event.target.value = value.slice(0, selectionStart) + normalized + value.slice(selectionEnd)
