@@ -14,19 +14,13 @@ document.addEventListener('readystatechange', function () {
     wdt: 'http://www.wikidata.org/prop/direct/',
     xsd: 'http://www.w3.org/2001/XMLSchema#'
   }
-  const prefixesByUri = Object.keys(prefixes).map(function (prefix) {
-    return [prefix, prefixes[prefix]]
-  }).sort(function (a, b) {
-    return b[1].length - a[1].length
-  })
+  const prefixesByUri = Object.keys(prefixes).map(prefix => [prefix, prefixes[prefix]]).sort((a, b) => b[1].length - a[1].length)
 
   document.getElementById('prefixes').textContent = Object.keys(prefixes).map(prefix => `PREFIX ${prefix}: <${prefixes[prefix]}>`).join('\n')
   document.getElementById('query').value = 'SELECT ?subject ?predicate ?object WHERE {\n  ?subject ?predicate ?object .\n} LIMIT 10'
 
   function displaySparqlUri (value) {
-    var prefix = prefixesByUri.find(function (prefix) {
-      return value.startsWith(prefix[1])
-    })
+    const prefix = prefixesByUri.find(prefix => value.startsWith(prefix[1]))
     return prefix ? prefix[0] + ':' + value.slice(prefix[1].length) : value
   }
 
@@ -35,15 +29,16 @@ document.addEventListener('readystatechange', function () {
       return document.createElement('span')
     }
 
+    let span
     if (value.type === 'uri') {
-      var span = document.createElement('a')
+      span = document.createElement('a')
       span.setAttribute('href', value.value)
       span.textContent = displaySparqlUri(value.value)
     } else if (value.type == 'bnode') {
-      var span = document.createElement('code')
+      span = document.createElement('code')
       span.textContent = value.value
     } else {
-      var span = document.createElement('span')
+      span = document.createElement('span')
       span.textContent = JSON.stringify(value.value)
 
       if (value['xml:lang']) {
@@ -59,7 +54,7 @@ document.addEventListener('readystatechange', function () {
   }
 
   function displayResultsTable (results) {
-    var table = d3.select('#output')
+    const table = d3.select('#output')
       .append('div')
       .attr('class', 'table')
       .append('table')
@@ -70,7 +65,7 @@ document.addEventListener('readystatechange', function () {
         .selectAll('th')
         .data(results.head.vars)
         .join('th')
-          .text(function (d) { return d })
+          .text(d => d)
 
     table
       .append('tbody')
@@ -78,7 +73,7 @@ document.addEventListener('readystatechange', function () {
         .data(results.results.bindings)
         .join('tr')
           .selectAll('td')
-          .data(function (d) { return results.head.vars.map(function (k) { return d[k] }) })
+          .data(d => results.head.vars.map(k => d[k]))
           .join('td')
           .append(displaySparqlValue)
   }
@@ -162,7 +157,7 @@ document.addEventListener('readystatechange', function () {
       .force('center', d3.forceCenter())
 
     // Set up interactivity
-    var drag = d3.drag()
+    const drag = d3.drag()
       .on('start', function (d) {
         if (!d3.event.active) { simulation.alphaTarget(0.3).restart() }
         d.fx = d3.event.x
@@ -179,17 +174,17 @@ document.addEventListener('readystatechange', function () {
         d.fy = null
       })
 
-    var zoom = d3.zoom()
+    const zoom = d3.zoom()
       .on('zoom', function () {
         d3.selectAll('svg > g')
           .attr('transform', d3.event.transform)
       })
 
     // Render graph
-    var width = document.getElementById('output').offsetWidth
-    var height = 2 * width / 3
+    const width = document.getElementById('output').offsetWidth
+    const height = 2 * width / 3
 
-    var svg = d3.select('#output')
+    const svg = d3.select('#output')
       .append('svg')
       .attr('class', 'bg-white border')
       .attr('width', width)
@@ -209,7 +204,7 @@ document.addEventListener('readystatechange', function () {
         .append('path')
         .attr('d', 'M 0 0 L 10 5 L 0 10 z')
 
-    var svgEdges = svg.append('g')
+    const svgEdges = svg.append('g')
       .selectAll('g')
       .data(edges)
       .join('g')
@@ -219,16 +214,12 @@ document.addEventListener('readystatechange', function () {
       .attr('marker-end', 'url(#triangle)')
 
     svgEdges.append('text')
-      .text(function (d) {
-        return d.value ? displayResultsGraphUri(d.value) : undefined
-      })
+      .text(d => d.value ? displayResultsGraphUri(d.value) : undefined)
 
     svgEdges.append('title')
-      .text(function (d) {
-        return d.value ? displaySparqlUri(d.value) : undefined
-      })
+      .text(d => d.value ? displaySparqlUri(d.value) : undefined)
 
-    var svgNodes = svg.append('g')
+    const svgNodes = svg.append('g')
       .selectAll('g')
       .data(nodes)
       .join('g')
@@ -257,10 +248,10 @@ document.addEventListener('readystatechange', function () {
       })
 
     svgNodes.append('rect')
-      .attr('x', function (d) { return -d.width / 2 })
-      .attr('y', function (d) { return -d.height / 2 })
-      .attr('width', function (d) { return d.width })
-      .attr('height', function (d) { return d.height })
+      .attr('x', d => -d.width / 2)
+      .attr('y', d => -d.height / 2)
+      .attr('width', d => d.width)
+      .attr('height', d => d.height)
       .attr('fill', function (d) {
         if (d.type === 'uri') {
           return '#dddddd'
@@ -283,34 +274,34 @@ document.addEventListener('readystatechange', function () {
       })
 
     function clipPointToRectangle (point, rectangle) {
-      var x1 = rectangle.x - rectangle.width / 2
-      var x2 = rectangle.x + rectangle.width / 2
-      var y1 = rectangle.y - rectangle.height / 2
-      var y2 = rectangle.y + rectangle.height / 2
+      const x1 = rectangle.x - rectangle.width / 2
+      const x2 = rectangle.x + rectangle.width / 2
+      const y1 = rectangle.y - rectangle.height / 2
+      const y2 = rectangle.y + rectangle.height / 2
 
       if (point.x < rectangle.x) {
-        var y = point.y + (rectangle.y - point.y) * (x1 - point.x) / (rectangle.x - point.x)
+        const y = point.y + (rectangle.y - point.y) * (x1 - point.x) / (rectangle.x - point.x)
         if (y >= y1 && y <= y2) {
           return { x: x1, y: y }
         }
       }
 
       if (point.x > rectangle.x) {
-        var y = point.y + (rectangle.y - point.y) * (point.x - x2) / (point.x - rectangle.x)
+        const y = point.y + (rectangle.y - point.y) * (point.x - x2) / (point.x - rectangle.x)
         if (y >= y1 && y <= y2) {
           return { x: x2, y: y }
         }
       }
 
       if (point.y < rectangle.y) {
-        var x = point.x + (rectangle.x - point.x) * (y1 - point.y) / (rectangle.y - point.y)
+        const x = point.x + (rectangle.x - point.x) * (y1 - point.y) / (rectangle.y - point.y)
         if (x >= x1 && x <= x2) {
           return { x: x, y: y1 }
         }
       }
 
       if (point.y > rectangle.y) {
-        var x = point.x + (rectangle.x - point.x) * (point.y - y2) / (point.y - rectangle.y)
+        const x = point.x + (rectangle.x - point.x) * (point.y - y2) / (point.y - rectangle.y)
         if (x >= x1 && x <= x2) {
           return { x: x, y: y2 }
         }
@@ -321,47 +312,43 @@ document.addEventListener('readystatechange', function () {
 
     simulation.on('tick', function () {
       svgNodes
-        .attr('transform', function (d) {
-          return 'translate(' + d.x + ',' + d.y + ')'
-        })
+        .attr('transform', d => `translate(${d.x},${d.y})`)
 
       svgEdges
         .selectAll('line')
           .select(function (d) {
-            var target = clipPointToRectangle(d.source, d.target)
+            const target = clipPointToRectangle(d.source, d.target)
             d.x2 = target.x
             d.y2 = target.y
           })
 
       svgEdges
         .selectAll('line')
-          .attr('x1', function (d) { return d.source.x })
-          .attr('y1', function (d) { return d.source.y })
-          .attr('x2', function (d) { return d.x2 })
-          .attr('y2', function (d) { return d.y2 })
+          .attr('x1', d => d.source.x)
+          .attr('y1', d => d.source.y)
+          .attr('x2', d => d.x2)
+          .attr('y2', d => d.y2)
 
       svgEdges
         .selectAll('text')
-          .attr('x', function (d) { return (d.source.x + d.target.x) / 2 })
-          .attr('y', function (d) { return (d.source.y + d.target.y) / 2 - 5 })
+          .attr('x', d => (d.source.x + d.target.x) / 2)
+          .attr('y', d => (d.source.y + d.target.y) / 2 - 5)
           .attr('text-anchor', 'middle')
     })
   }
 
   function displayResultsMap (results) {
-    var columns = results.head.vars.filter(function (column) {
-      return !/^geometry$|Label$/.test(column)
-    })
+    const columns = results.head.vars.filter(column => !/^geometry$|Label$/.test(column))
 
-    var map = L.map(d3.select('#output').append('div').attr('style', 'height: 500px;').node())
+    const map = L.map(d3.select('#output').append('div').attr('style', 'height: 500px;').node())
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map)
 
-    var featureGroup = []
-    for (var i = 0; i < results.results.bindings.length; i++) {
-      var result = results.results.bindings[i]
-      var geometry = { type: 'Point', coordinates: [0, 0] }
+    const featureGroup = []
+    for (let i = 0; i < results.results.bindings.length; i++) {
+      const result = results.results.bindings[i]
+      const geometry = { type: 'Point', coordinates: [0, 0] }
       if (result.geometry && result.geometry.datatype === 'http://www.opengis.net/ont/geosparql#geoJSONLiteral') {
         try {
           geometry = JSON.parse(result.geometry.value)
@@ -369,8 +356,8 @@ document.addEventListener('readystatechange', function () {
           // fail silently
         }
       }
-      var popup = d3.create('div')
-      var popupLink = popup.selectAll('div')
+      const popup = d3.create('div')
+      const popupLink = popup.selectAll('div')
         .data(columns.map(function (column) {
           return {
             column: column,
@@ -380,23 +367,21 @@ document.addEventListener('readystatechange', function () {
           }
         }))
         .join('div')
-      popupLink.append('b').text(function (d) {
-        return d.column + ': '
-      })
+      popupLink.append('b').text(d => d.column + ': ')
       popupLink.append(function (d) {
-        var span = displaySparqlValue(d)
+        const span = displaySparqlValue(d)
         if (d.label) {
           span.textContent = d.label
         }
         return span
       })
-      var feature = L.geoJSON(geometry).addTo(map).bindPopup(popup.node())
+      const feature = L.geoJSON(geometry).addTo(map).bindPopup(popup.node())
       featureGroup.push(feature)
     }
 
     featureGroup = L.featureGroup(featureGroup)
 
-    var bounds = featureGroup.getBounds()
+    const bounds = featureGroup.getBounds()
     map.setView(bounds.getCenter(), map.getBoundsZoom(bounds))
   }
 
@@ -450,9 +435,9 @@ document.addEventListener('readystatechange', function () {
   }
 
   function runQuery () {
-    var query = document.getElementById('prefixes').textContent + '\n' + document.getElementById('query').value
-    var endpoint = document.getElementById('endpoint').value
-    var display = document.getElementById('display').value
+    const query = document.getElementById('prefixes').textContent + '\n' + document.getElementById('query').value
+    const endpoint = document.getElementById('endpoint').value
+    const display = document.getElementById('display').value
 
     displayLoading()
 
@@ -469,13 +454,9 @@ document.addEventListener('readystatechange', function () {
       } else if (response.headers.get('content-type').split('/')[0] === 'text') {
         response.text().then(displayResultsText)
       } else {
-        response.json().then(function (results) {
-          displayResults(results, display)
-        })
+        response.json().then(results => displayResults(results, display))
       }
-    }).catch(function (error) {
-      displayError(error.message)
-    })
+    }).catch(error => displayError(error.message))
   }
 
   function serializeArray (form) {
@@ -501,8 +482,8 @@ document.addEventListener('readystatechange', function () {
 
   window.addEventListener('popstate', function (event) {
     if (event.originalEvent.state && Array.isArray(event.originalEvent.state.input)) {
-      var state = e.originalEvent.state
-      for (var i = 0; i < state.input.length; i++) {
+      const state = e.originalEvent.state
+      for (let i = 0; i < state.input.length; i++) {
         document.querySelector('#input [name="' + state.input[i].name + '"]').value = state.input[i].value
       }
       runQuery()
