@@ -28,7 +28,7 @@
             entry_type: data.type === 'webpage' ? 'online' : 'print',
             date: data.issued ? formatDate(data.issued) : null,
             publisher: data.publisher,
-            description: data.abstract.replace(/<\/?jats:.+?>/g, ''),
+            description: data.abstract ? data.abstract.replace(/<\/?jats:.+?>/g, '') : null,
             series: data['container-title'],
             ISSN: data.ISSN,
             ISBN: data.ISBN,
