@@ -1,0 +1,12 @@
+fieldset {
+  margin-bottom: 1em;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25em;
+}
+
+input, textarea {
+  width: 100%;
+}

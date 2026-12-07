@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <title>SPARQL - Library of Identification Resources</title>
+
+        <link rel="stylesheet" href="/assets/css/main.css?v=20260404">
+        <link rel="stylesheet" href="style.css">
+        <link rel="shortcut icon" href="/assets/img/logo_124.png">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="google-site-verification" content="1ktyNeIn6BksL6wX78qL7hFjpzgx1VzRGnMu0NSl78s" />
+
+        <script data-goatcounter="https://loir.goatcounter.com/count" async src="//gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
+    </head>
+    <body>
+        <header class="small">
+            <img id="logo" src="/assets/img/logo_512.png" alt="Logo: moth with spread, speckled black and red wings">
+            <h1>Library of Identification Resources</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="/catalog">Catalog</a></li>
+                    <li><a href="/catalog/visualizations">Statistics</a></li>
+                    <li><a href="/users/settings">Settings</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <h2>SPARQL queries</h2>
+
+            <form id="input">
+                <fieldset>
+                    <label for="endpoint">Endpoint</label>
+                    <input id="endpoint" name="endpoint" value="https://sparql.loir.u.science.ru.nl/query" /><br>
+                </fieldset>
+
+                <fieldset>
+                    <div>Prefixes</div>
+                    <pre id="prefixes"><code></code></pre>
+                </fieldset>
+
+                <fieldset>
+                    <label for="display">Display</label>
+                    <select id="display" name="display">
+                        <option value="table">Table</option>
+                        <option value="graph">Graph</option>
+                        <option value="map">Map</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <label for="query">Query</label>
+                    <textarea id="query" name="query" rows="16" style="display: block; width: 100%;"></textarea>
+                </fieldset>
+
+                <button type="submit">Query</button>
+            </form>
+
+            <h3>Output</h3>
+            <div id="output">
+            </div>
+        </main>
+
+        <footer>
+            <nav>
+                <ul>
+                    <li><a href="/#header-contribute">Contributing</a></li>
+                    <li><a href="/#header-data">Data</a></li>
+                    <li><a href="/#header-contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div>
+                <label for="footer-language">Language</label>:
+                <select id="footer-language">
+                    <option value="nl">Dutch</option>
+                    <option value="en" selected>English</option>
+                </select>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+        <script src="/assets/js/shared.js?v=20260404" charset="utf-8"></script>
+        <script src="script.js" charset="utf-8"></script>
+    </body>
+</html>
